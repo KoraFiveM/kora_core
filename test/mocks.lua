@@ -303,6 +303,17 @@ function M.install(opts)
             if select('#', ...) == 0 then return value end
             return value:format(...)
     end
+    -- Mirrors kora_lib's bridge for the providers kora_core ships with: server giveKeys
+    -- forwards to kora_vehiclekeys, client sendNotify forwards to Kora.notify.send. Both
+    -- resolve exports/Kora.notify at call time so tests can swap them.
+    Kora.bridge = {
+        giveKeys = function(src, plate, allowWhenDisabled)
+            return exports.kora_vehiclekeys:giveKeys(src, plate, allowWhenDisabled)
+        end,
+        sendNotify = function(payload)
+            return Kora.notify.send(payload)
+        end,
+    }
     _G.Kora = Kora
     _G.exports = setmetatable({}, { __index = function() return setmetatable({}, { __index = function() return function() end end }) end })
 

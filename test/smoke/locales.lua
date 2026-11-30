@@ -12,7 +12,6 @@ dofile(repoRoot .. 'config.lua')
 local commands, notices, keyMappings = {}, {}, {}
 local selected = 'en'
 Kora.locale = {
-    translate = Kora.locale.translate,
     getLanguage = function() return selected end,
     getLanguages = function() return { 'de', 'en' } end,
     setLanguage = function(language) selected = language; return true end,

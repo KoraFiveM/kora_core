@@ -258,7 +258,9 @@ h.test('CallCommand runs the command for an ACE holder and survives hostile args
     handle.fireEvent('QBCore:CallCommand', 2, 'togglepvp', 'not-a-table')
     h.assertEqual(QBCore.Config.Server.PVP, not pvp)
     handle.fireEvent('QBCore:CallCommand', 2, 'togglepvp', { { 'nested' }, 5 })
-    h.assertEqual(QBCore.Config.Server.PVP, pvp)
+    -- Table-valued args reject the whole call before the handler runs (#48), so PVP is untouched.
+    h.assertEqual(QBCore.Config.Server.PVP, not pvp)
+    QBCore.Config.Server.PVP = pvp
     handle.setAce(2, 'command.givemoney', true)
     local bank = Core.money.getMoney(1, 'bank')
     handle.fireEvent('QBCore:CallCommand', 2, 'givemoney', { { 'x' }, {}, {} })

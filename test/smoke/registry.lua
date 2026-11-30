@@ -31,7 +31,7 @@ h.test('canonical qb-core items, jobs and gangs supplement local defaults', func
     local job = assert(Core.registry.getShared('jobs', 'bus'))
     local gang = assert(Core.registry.getShared('gangs', 'lostmc'))
 
-    h.assertEqual(item.image, 'advancedlockpick.png')
+    h.assertEqual(item.image, 'advanced_lockpick.webp')
     h.assertEqual(job.grades[1].name, 'Driver')
     h.assertEqual(gang.grades[1].name, 'Recruit')
     h.assertTrue(Core.registry.countShared('items') >= 321, 'full qb-core item set was not merged')

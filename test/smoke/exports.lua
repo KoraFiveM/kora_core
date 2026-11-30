@@ -8,7 +8,7 @@ h.test('kora_core exposes its optional shared-registry init file to consumers', 
     file:close()
     local files = assert(manifest:match('files%s*{([^}]+)}'))
     h.assertTrue(files:find("'init.lua'", 1, true) ~= nil)
-    h.assertTrue(files:find("'locales/en.lua'", 1, true) ~= nil)
+    h.assertTrue(files:find("'locales/*.lua'", 1, true) ~= nil)
     h.assertTrue(manifest:find("shared_script '@kora_lib/init.lua'", 1, true) ~= nil)
 end)
 

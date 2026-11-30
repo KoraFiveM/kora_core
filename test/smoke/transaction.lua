@@ -1,3 +1,13 @@
+-- Exercises the real kora_lib rewards module, so it needs a kora_lib checkout next to
+-- kora_core (../kora_lib) or at $KORA_LIB_DIR. Without one the file is skipped, not failed.
+local libDir = (os.getenv('KORA_LIB_DIR') or '../kora_lib'):gsub('/$', '') .. '/'
+local probe = io.open(libDir .. 'modules/rewards/shared.lua', 'rb')
+if not probe then
+    print(('transaction: SKIPPED -- no kora_lib checkout at %s (clone it there or set KORA_LIB_DIR)'):format(libDir))
+    return
+end
+probe:close()
+
 local h = dofile('test/harness.lua')
 local mocks = dofile('test/mocks.lua')
 mocks.install()
@@ -6,16 +16,16 @@ local libraryEnv = setmetatable({
     GetCurrentResourceName = function() return 'kora_lib' end,
     LoadResourceFile = function(resource, path)
         if resource ~= 'kora_lib' then return end
-        local file = io.open('../kora_lib/' .. path, 'rb')
+        local file = io.open(libDir .. path, 'rb')
         if not file then return end
         local text = file:read('*a')
         file:close()
         return text
     end,
 }, { __index = _G })
-local localeBootstrap = loadfile('../kora_lib/local/locales/shared.lua', 't', libraryEnv)
+local localeBootstrap = loadfile(libDir .. 'local/locales/shared.lua', 't', libraryEnv)
 if localeBootstrap then localeBootstrap() end
-assert(loadfile('../kora_lib/modules/rewards/shared.lua', 't', libraryEnv))()
+assert(loadfile(libDir .. 'modules/rewards/shared.lua', 't', libraryEnv))()
 
 dofile('config.lua')
 dofile('shared/items.lua'); dofile('shared/jobs.lua'); dofile('shared/gangs.lua')
