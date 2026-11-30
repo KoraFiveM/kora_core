@@ -155,7 +155,7 @@ registries are synchronized to clients through the usual snapshot.
 
 ## Generating an ox_inventory item file
 
-`tools/ox_items/generate.lua` is an offline Lua 5.4 script that builds a stock
+`.workspace/tools/ox_items/generate.lua` is an offline Lua 5.4 script that builds a stock
 ox_inventory `data/items.lua` from the kora_core registry, with a name mapping and
 a report of items referenced in code but missing from the registry. See its
-[README](https://github.com/KoraFiveM/kora_core/blob/dev/tools/ox_items/README.md).
+[README](https://github.com/KoraFiveM/kora_core/blob/dev/.workspace/tools/ox_items/README.md).

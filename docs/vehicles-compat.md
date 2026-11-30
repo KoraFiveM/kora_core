@@ -48,5 +48,5 @@ The triggers and generated columns assume MariaDB 10.2 or later.
 
 ## Testing
 
-`bash test/run.sh` runs `test/smoke/vehicle_compat_sql.lua` (schema declaration,
+`bash .workspace/test/run.sh` runs `.workspace/test/smoke/vehicle_compat_sql.lua` (schema declaration,
 trigger text, no migration at boot).

@@ -51,7 +51,7 @@ check). Two rules keep the flat namespace clean:
   `Core.replication._queueOp`). Use this for lifecycle plumbing that must be
   callable across module files but is not public API.
 Run the collision check by loading all server modules + `build/finalise.lua`
-under the mocks (see `test/`); it lists every exported name.
+under the mocks (see `.workspace/test/`); it lists every exported name.
 
 ## Compat design
 `compat/` follows the same rules as `kora_target/client/compat/ox-target.lua`:
@@ -99,7 +99,7 @@ Follows kora_lib's: `fx_version 'cerulean'`, `lua54 'yes'`, explicit non-globbed
 order with reasoning comments, four-space indent, heavy LuaLS annotations,
 `(value, errorString)` returns on fallible functions, `assert` for programmer
 error / `Kora.logging.<level>` (not `print`) for runtime misbehaviour. Every module folder has `AGENTS.md` +
-`docs.md`; adding a module requires adding its `test/smoke/<module>.lua` in the
+`docs.md`; adding a module requires adding its `.workspace/test/smoke/<module>.lua` in the
 same change. Tests load one realm at a time to avoid the same-name-across-realms
 collision (see kora_lib AGENTS.md).
 
@@ -117,7 +117,7 @@ Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`
 
 ## Shared contribution standards
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing. Humans and agents follow
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Humans and agents follow
 the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 
