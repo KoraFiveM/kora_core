@@ -708,7 +708,7 @@ fxmanifest.lua declares `provide 'qb-core'`. The manifest comment states what pr
 
 ### The missing @qb-core include
 
-Provide does not make a file include like `'@qb-core/shared/locale.lua'` resolve: FiveM resolves an `@name/path` include against a real resource whose folder is named `name`. kora_lib's boot patcher rewrites `@qb-core/shared/*.lua` and `@qb-core/config.lua` includes in other resources' manifests to its hosted copies under `@kora_lib/compat/qb-core/`, so no `qb-core` resource is needed and none should be started. The patcher needs `add_filesystem_permission kora_lib write <resource>` in server.cfg for each patched resource. See kora_lib's `docs/legacy-compat.md`.
+`provide 'qb-core'` also makes file includes such as `'@qb-core/shared/locale.lua'` resolve: FXServer resolves an `@name/path` include through `provide` and reads the same path from kora_core. `shared/locale.lua` is the real qb-core `Locale` class. `config.lua` and `shared/main.lua`, `items.lua`, `jobs.lua`, `gangs.lua`, `vehicles.lua`, `weapons.lua` and `locations.lua` start with a guard: loaded by another resource, they run kora_lib's forwarder under `compat/qb-core/`, which fills `QBShared`/`QBConfig` from kora_core, instead of kora_core's own data. No manifest is rewritten and no filesystem grant is needed, so no `qb-core` resource is needed and none should be started. See kora_lib's `docs/legacy-compat.md`.
 
 ### Callback wire
 
@@ -1045,10 +1045,10 @@ QBCore:Client:SharedUpdate is an empty handler. QBCore:Client:OnSharedUpdate and
 
 kora_core declares `provide 'qb-core'`, which satisfies other resources'
 `dependency 'qb-core'`. The `qb-core` exports themselves are published with
-kora_lib's export bridge (`Kora.compat.provideExport`). `provide` does not make
-`@qb-core/...` file includes resolve; kora_lib's boot patcher rewrites those
-includes to its hosted copies (`@kora_lib/compat/qb-core/`). kora_core does
-not provide `qb-multicharacter` or `qb-inventory`.
+kora_lib's export bridge (`Kora.compat.provideExport`). `provide` also makes
+`@qb-core/...` file includes resolve to kora_core's files at those paths, which
+run kora_lib's forwarders (`compat/qb-core/`) when another resource loads them.
+kora_core does not provide `qb-multicharacter` or `qb-inventory`.
 
 The legacy layer calls the native modules directly, so legacy and native calls
 share validation, persistence, replication and events.

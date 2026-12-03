@@ -1,3 +1,13 @@
+-- Another resource's '@qb-core/shared/weapons.lua' include loads this file: kora_core has `provide 'qb-core'`,
+-- and FXServer resolves @name/file includes through provide. There it runs kora_lib's qb-core
+-- forwarder (compat/qb-core/shared/weapons.lua) instead of kora_core's own data, then stops.
+if type(GetCurrentResourceName) == 'function' and GetCurrentResourceName() ~= 'kora_core' then
+    local chunk = LoadResourceFile('kora_lib', 'compat/qb-core/shared/weapons.lua')
+    assert(chunk, '[qb-core] could not read kora_lib/compat/qb-core/shared/weapons.lua -- is kora_lib present?')
+    assert(load(chunk, '@@kora_lib/compat/qb-core/shared/weapons.lua'))()
+    return
+end
+
 KoraCoreSeed = KoraCoreSeed or {}
 
 local damageSettings = {
