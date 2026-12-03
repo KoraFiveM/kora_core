@@ -14,14 +14,15 @@ dependency 'kora_sql'
 -- 'qb-multicharacter' -- that compat is event-level only, and hijacking the name
 -- would silently disable a real character-select UI a server wants to keep.
 --
--- NOTE: `provide` covers exactly two things -- another resource's
--- `dependency 'qb-core'` check, and (together with the __cfx_export_ identity
--- hijack in compat/*) `exports['qb-core']:Fn()` calls. It does NOT make a
--- legacy consumer's `'@qb-core/shared/locale.lua'` FILE include resolve:
--- FiveM resolves an '@name/path' include against a real resource literally
--- named `name`, via a loader that never consults provide/exports. That is what
--- kora_lib's boot patcher rewrites such includes to its hosted copy in
--- @kora_lib/compat/qb-core/ (see kora_lib .workspace/docs/legacy-compat.md).
+-- `provide 'qb-core'` covers another resource's `dependency 'qb-core'` check,
+-- `exports['qb-core']:Fn()` calls (together with the __cfx_export_ identity
+-- hijack in compat/*) AND legacy `'@qb-core/<path>'` FILE includes: FXServer
+-- resolves @name/file through provide and reads the same path from this
+-- resource (checked on artifact 38781). So shared/locale.lua is the real qb-core
+-- Locale class, and config.lua plus shared/{main,items,jobs,gangs,vehicles,
+-- weapons,locations}.lua start with a guard: loaded by another resource they run
+-- kora_lib's compat/qb-core/ forwarder (QBShared/QBConfig from this resource)
+-- instead of kora_core's own data. No manifest is rewritten.
 provide 'qb-core'
 
 -- shared_script (not shared_scripts) so it resolves BEFORE the table below.
@@ -35,6 +36,7 @@ files {
     'init.lua', -- '@kora_core/init.lua' -- shared registry mirror for consumers
     'locales/*.lua',
     'shared/locale.lua', -- '@qb-core/shared/locale.lua' -- real qb-core's Locale class, for compat consumers
+    'shared/main.lua', -- '@qb-core/shared/main.lua' -- forwarder only; the other @qb-core/ paths are shared_scripts
 }
 
 -- Explicit, never globbed. A `modules/**/shared.lua` glob expands in
