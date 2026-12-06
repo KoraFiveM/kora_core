@@ -34,6 +34,6 @@ RegisterNetEvent('kora_core:client:jailRelease', function()
     Kora.bridge.sendNotify({ message = Kora.lang('Jail.released'), type = 'success' })
 end)
 
-AddEventHandler('QBCore:Client:OnPlayerUnload', function()
+RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
     clearContainment()
 end)
