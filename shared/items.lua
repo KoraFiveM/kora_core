@@ -72,7 +72,7 @@ end
 KoraCoreSeed.items = {
     -- Everyday items
     item('phone',                    'Phone',                         190,   'phone.webp',                     true,  true,  false, 'Smartphone.', { dropProp = 'prop_npc_phone_02' }),
-    item('id_card',                  'ID Card',                       0,     'id_card.webp',                   true,  true,  false, 'Identification.', { dropProp = 'p_ld_id_card_01' }),
+    item('id_card',                  'ID Card',                       0,     'id_card.webp',                   true,  false, false, 'Identification.', { dropProp = 'p_ld_id_card_01' }),
     item('lockpick',                 'Lockpick',                      160,   'lockpick.webp',                  false, true,  true,  'For locked things.'),
     item('vehiclekey',               'Vehicle Key',                   20,    'vehiclekey.webp',                true,  true,  false, 'A key assigned to a vehicle.', { dropProp = 'prop_cs_keys_01' }),
     item('backpack',                 'Backpack',                      1500,  'backpack.webp',                  true,  true,  false, 'A personal carry pack.', { container = true, dropProp = 'p_michael_backpack_s', gridWidth = 2, gridHeight = 2 }),
@@ -230,7 +230,7 @@ KoraCoreSeed.items = {
     item('diving_fill',              'Diving Tube',                   3000,  'diving_tube.webp',               true,  true,  true,  'An oxygen tube and a rebreather', { gridWidth = 3, gridHeight = 1 }),
     item('diving_gear',              'Diving Gear',                   30000, 'diving_gear.webp',               true,  true,  true,  'An oxygen tank and a rebreather', { dropProp = 'p_d_scuba_tank_s', gridWidth = 3, gridHeight = 2 }),
     item('drill',                    'Drill',                         20000, 'drill.webp',                     nil,   nil,   false, 'The real deal...', { gridWidth = 2, gridHeight = 2 }),
-    item('driver_license',           'Drivers License',               0,     'drivers_license.webp',           true,  true,  false, 'Permit to show you can drive a vehicle'),
+    item('driver_license',           'Drivers License',               0,     'drivers_license.webp',           true,  false, false, 'Permit to show you can drive a vehicle'),
     item('electronickit',            'Electronic Kit',                100,   'electronic_kit.webp',            nil,   true,  true,  'If you\'ve always wanted to build a robot you can maybe start here. Maybe you\'ll be the new Elon Musk?', { gridWidth = 2, gridHeight = 1 }),
     item('empty_evidence_bag',       'Empty Evidence Bag',            0,     'empty_evidence_bag.webp',        nil,   nil,   false, 'Used a lot to keep DNA from blood, bullet shells and more'),
     item('empty_weed_bag',           'Empty Weed Bag',                0,     'gram_bag.webp',                  nil,   true,  true,  'A small empty bag'),
