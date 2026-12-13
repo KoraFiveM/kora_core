@@ -9,10 +9,14 @@ local savedDiscord = {}
 ---identifier, or the id is unchanged since last saved. Yields.
 ---@param src integer
 function Core.users.recordDiscord(src)
-    if not Config.identity.saveDiscord then return end
+    if not Config.identity.saveDiscord then
+        return
+    end
     local ids = Core.identity.getIdentifiers(src)
     local license, discord = ids[Config.identity.primaryIdentifier], ids.discord
-    if not license or not discord or savedDiscord[license] == discord then return end
+    if not license or not discord or savedDiscord[license] == discord then
+        return
+    end
     Kora.sql.execute(
         'INSERT INTO `users` (`license`, `discord`) VALUES (?, ?) '
             .. 'ON DUPLICATE KEY UPDATE `discord` = VALUES(`discord`)',

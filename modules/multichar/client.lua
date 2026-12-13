@@ -33,14 +33,20 @@ function Core.multichar.create(charinfo, cid)
 end
 
 RegisterNetEvent('kora_core:client:receiveCharacters', function(characters)
-    if uiClaimed or selecting then return end
+    if uiClaimed or selecting then
+        return
+    end
     selecting = true
     if characters and characters[1] then
         Core.multichar.select(characters[1].citizenid)
     else
         Core.multichar.create({
-            firstname = 'John', lastname = 'Doe', birthdate = '1990-01-01',
-            gender = 0, nationality = 'USA', phone = tostring(math.random(1000000, 9999999)),
+            firstname = 'John',
+            lastname = 'Doe',
+            birthdate = '1990-01-01',
+            gender = 0,
+            nationality = 'USA',
+            phone = tostring(math.random(1000000, 9999999)),
         }, 1)
     end
 end)

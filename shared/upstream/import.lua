@@ -11,8 +11,10 @@ local function validateData(value, parents)
         end
         parents[value] = nil
     else
-        assert(valueType == 'string' or valueType == 'number' or valueType == 'boolean',
-            'record contains an unsupported ' .. valueType .. ' value')
+        assert(
+            valueType == 'string' or valueType == 'number' or valueType == 'boolean',
+            'record contains an unsupported ' .. valueType .. ' value'
+        )
     end
 end
 
@@ -34,15 +36,21 @@ local function readRecords(source, path, name, keyField, hash)
 
     local capital = name:sub(1, 1):upper() .. name:sub(2)
     local sourceRecords = env.QBCoreUpstream[name]
-    if sourceRecords == nil then sourceRecords = env.QBCore.Shared[capital] end
-    if sourceRecords == nil then sourceRecords = env.QBShared[capital] end
+    if sourceRecords == nil then
+        sourceRecords = env.QBCore.Shared[capital]
+    end
+    if sourceRecords == nil then
+        sourceRecords = env.QBShared[capital]
+    end
     assert(type(sourceRecords) == 'table', ('expected a %s table'):format(capital))
 
     local records, keys = {}, {}
     for key, record in pairs(sourceRecords) do
         assert(type(record) == 'table', ('record %s is not a table'):format(tostring(key)))
         local id = record[keyField]
-        if id == nil then id = key end
+        if id == nil then
+            id = key
+        end
         assert(type(id) == 'string' and id ~= '', ('record %s needs a %s'):format(tostring(key), keyField))
         assert(not records[id], ('duplicate record %q'):format(id))
         validateData(record, {})
@@ -70,7 +78,9 @@ end
 local function importLegacy(seed, read, warn, hash)
     local indices = {}
     local function index(name, keyField)
-        if indices[name] then return indices[name] end
+        if indices[name] then
+            return indices[name]
+        end
         local indexed = {}
         seed[name] = seed[name] or {}
         for _, record in ipairs(seed[name]) do
@@ -92,8 +102,13 @@ local function importLegacy(seed, read, warn, hash)
                 for _, id in ipairs(keys) do
                     local record = records[id]
                     local target = name
-                    if name == 'items' and (index('weapons', 'name')[id]
-                        or (record.type == 'weapon' and not index('items', 'name')[id])) then
+                    if
+                        name == 'items'
+                        and (
+                            index('weapons', 'name')[id]
+                            or (record.type == 'weapon' and not index('items', 'name')[id])
+                        )
+                    then
                         target = 'weapons'
                     end
                     local byKey = index(target, keyField)

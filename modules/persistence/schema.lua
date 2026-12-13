@@ -24,7 +24,9 @@ KoraCoreSchema = {
             { name = 'last_updated', type = 'timestamp', default = NOW, on_update = 'CURRENT_TIMESTAMP' },
             { name = 'deleted_at', type = 'timestamp', null = true, default = NULL },
             {
-                name = 'active_cid', type = 'tinyint', unsigned = true,
+                name = 'active_cid',
+                type = 'tinyint',
+                unsigned = true,
                 generated = { expr = 'IF(`deleted_at` IS NULL, `cid`, NULL)' },
             },
         },
@@ -163,9 +165,21 @@ KoraCoreGeneratedSchema = {
         name = 'players',
         extend = true,
         columns = {
-            { name = 'cash', type = 'int', generated = { expr = "CAST(JSON_EXTRACT(`money`, '$.cash') AS SIGNED)", stored = false } },
-            { name = 'bank', type = 'int', generated = { expr = "CAST(JSON_EXTRACT(`money`, '$.bank') AS SIGNED)", stored = false } },
-            { name = 'job_name', type = 'varchar(50)', generated = { expr = "JSON_UNQUOTE(JSON_EXTRACT(`job`, '$.name'))", stored = false } },
+            {
+                name = 'cash',
+                type = 'int',
+                generated = { expr = "CAST(JSON_EXTRACT(`money`, '$.cash') AS SIGNED)", stored = false },
+            },
+            {
+                name = 'bank',
+                type = 'int',
+                generated = { expr = "CAST(JSON_EXTRACT(`money`, '$.bank') AS SIGNED)", stored = false },
+            },
+            {
+                name = 'job_name',
+                type = 'varchar(50)',
+                generated = { expr = "JSON_UNQUOTE(JSON_EXTRACT(`job`, '$.name'))", stored = false },
+            },
         },
         indexes = {
             { name = 'idx_players_bank', columns = { 'bank' } },

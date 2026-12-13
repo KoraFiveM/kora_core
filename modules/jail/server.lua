@@ -14,7 +14,9 @@ end
 local function scheduleRelease(src, player, releaseAt)
     SetTimeout(math.max(0, releaseAt - os.time()) * 1000, function()
         local current = PI.handle(src)
-        if current ~= player or current.PlayerData.metadata.jailed ~= releaseAt then return end
+        if current ~= player or current.PlayerData.metadata.jailed ~= releaseAt then
+            return
+        end
 
         if releaseAt > os.time() then
             scheduleRelease(src, player, releaseAt)
@@ -31,9 +33,13 @@ end
 ---@return boolean, string|nil
 function Core.jail.jailPlayer(src, minutes, reason)
     local p = PI.handle(src)
-    if not p then return false, 'no such player' end
+    if not p then
+        return false, 'no such player'
+    end
     minutes = tonumber(minutes)
-    if not minutes or minutes <= 0 then return false, 'minutes must be positive' end
+    if not minutes or minutes <= 0 then
+        return false, 'minutes must be positive'
+    end
 
     if deferToExternal(src, minutes, reason) then
         return true
@@ -56,8 +62,12 @@ end
 ---@return boolean
 function Core.jail.release(src)
     local p = PI.handle(src)
-    if not p then return false end
-    if (p.PlayerData.metadata.jailed or 0) == 0 then return false end
+    if not p then
+        return false
+    end
+    if (p.PlayerData.metadata.jailed or 0) == 0 then
+        return false
+    end
 
     Core.player.setPath(src, { 'metadata', 'jailed' }, 0)
     Core.player.setPath(src, { 'metadata', 'injail' }, 0)
@@ -71,9 +81,13 @@ end
 ---@return integer seconds Remaining jail time, or 0 if not jailed (or already expired).
 function Core.jail.getRemaining(src)
     local p = PI.handle(src)
-    if not p then return 0 end
+    if not p then
+        return 0
+    end
     local releaseAt = p.PlayerData.metadata.jailed or 0
-    if releaseAt == 0 then return 0 end
+    if releaseAt == 0 then
+        return 0
+    end
     return math.max(0, releaseAt - os.time())
 end
 
@@ -85,10 +99,14 @@ end
 
 AddEventHandler('kora_core:server:playerLoaded', function(src)
     local p = PI.handle(src)
-    if not p or (p.PlayerData.metadata.jailed or 0) == 0 then return end
+    if not p or (p.PlayerData.metadata.jailed or 0) == 0 then
+        return
+    end
 
     for _, resourceName in ipairs(Config.jail.deferToResources) do
-        if GetResourceState(resourceName) == 'started' then return end
+        if GetResourceState(resourceName) == 'started' then
+            return
+        end
     end
 
     local remaining = Core.jail.getRemaining(src)
@@ -101,21 +119,39 @@ AddEventHandler('kora_core:server:playerLoaded', function(src)
     scheduleRelease(src, p, p.PlayerData.metadata.jailed)
 end)
 
-Core.commands.addCommand('jail', Kora.lang('Jail.jail_help'), {
-    { name = 'id', help = Kora.lang('Jail.id_help') },
-    { name = 'minutes', help = Kora.lang('Jail.minutes_help') },
-    { name = 'reason', help = Kora.lang('Jail.reason_help') },
-}, true, function(_, args)
-    local target = tonumber(args[1])
-    local minutes = tonumber(args[2])
-    if not target or not minutes then return end
-    Core.jail.jailPlayer(target, minutes, table.concat(args, ' ', 3))
-end, 'admin')
+Core.commands.addCommand(
+    'jail',
+    Kora.lang('Jail.jail_help'),
+    {
+        { name = 'id', help = Kora.lang('Jail.id_help') },
+        { name = 'minutes', help = Kora.lang('Jail.minutes_help') },
+        { name = 'reason', help = Kora.lang('Jail.reason_help') },
+    },
+    true,
+    function(_, args)
+        local target = tonumber(args[1])
+        local minutes = tonumber(args[2])
+        if not target or not minutes then
+            return
+        end
+        Core.jail.jailPlayer(target, minutes, table.concat(args, ' ', 3))
+    end,
+    'admin'
+)
 
-Core.commands.addCommand('unjail', Kora.lang('Jail.release_help'), {
-    { name = 'id', help = Kora.lang('Jail.id_help') },
-}, true, function(_, args)
-    local target = tonumber(args[1])
-    if not target then return end
-    Core.jail.release(target)
-end, 'admin')
+Core.commands.addCommand(
+    'unjail',
+    Kora.lang('Jail.release_help'),
+    {
+        { name = 'id', help = Kora.lang('Jail.id_help') },
+    },
+    true,
+    function(_, args)
+        local target = tonumber(args[1])
+        if not target then
+            return
+        end
+        Core.jail.release(target)
+    end,
+    'admin'
+)

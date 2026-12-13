@@ -36,14 +36,26 @@ function CoreInternal.player.freshData(citizenid, license, cid, charinfo)
         gang = CoreInternal.player.buildGang('none', 1),
         position = { x = 195.17, y = -933.77, z = 30.69, h = 144.0 },
         metadata = {
-            hunger = 100, thirst = 100, stress = 0, armor = 0,
-            isdead = false, inlaststand = false, ishandcuffed = false,
-            jailed = 0, injail = 0,
+            hunger = 100,
+            thirst = 100,
+            stress = 0,
+            armor = 0,
+            isdead = false,
+            inlaststand = false,
+            ishandcuffed = false,
+            jailed = 0,
+            injail = 0,
             licences = { driver = true, weapon = false },
-            phone = {}, bloodtype = 'O+',
+            phone = {},
+            bloodtype = 'O+',
             fingerprint = ('%s%s%s%s%s%s'):format(
-                Core.util.randomStr(2), Core.util.randomInt(3), Core.util.randomStr(1),
-                Core.util.randomInt(2), Core.util.randomStr(3), Core.util.randomInt(4)),
+                Core.util.randomStr(2),
+                Core.util.randomInt(3),
+                Core.util.randomStr(1),
+                Core.util.randomInt(2),
+                Core.util.randomStr(3),
+                Core.util.randomInt(4)
+            ),
             walletid = ('QB-%s'):format(Core.util.randomInt(8)),
         },
         items = {},
@@ -58,12 +70,21 @@ function CoreInternal.player.buildJob(name, grade)
     grade = math.max(1, math.floor(tonumber(grade) or 1))
     local def = Core.registry.getShared('jobs', name)
     if not def then
-        return { name = name, label = name, type = 'none', onduty = true, isboss = false,
-                 payment = 0, grade = { name = 'Unknown', level = grade } }
+        return {
+            name = name,
+            label = name,
+            type = 'none',
+            onduty = true,
+            isboss = false,
+            payment = 0,
+            grade = { name = 'Unknown', level = grade },
+        }
     end
     -- A grade the job does not define falls back to grade 1; report that level
     -- too, so level, name and payment always describe the same grade.
-    if def.grades and not def.grades[grade] and def.grades[1] then grade = 1 end
+    if def.grades and not def.grades[grade] and def.grades[1] then
+        grade = 1
+    end
     local g = def.grades and (def.grades[grade] or def.grades[1]) or { name = 'Grade', payment = 0 }
     return {
         name = def.name,
@@ -85,7 +106,9 @@ function CoreInternal.player.buildGang(name, grade)
     if not def then
         return { name = name, label = name, isboss = false, grade = { name = 'None', level = grade } }
     end
-    if def.grades and not def.grades[grade] and def.grades[1] then grade = 1 end
+    if def.grades and not def.grades[grade] and def.grades[1] then
+        grade = 1
+    end
     local g = def.grades and (def.grades[grade] or def.grades[1]) or { name = 'None' }
     return {
         name = def.name,

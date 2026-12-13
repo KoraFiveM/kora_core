@@ -38,7 +38,7 @@ Config.money = {
     types = { 'cash', 'bank', 'crypto' },
     default = { cash = 500, bank = 5000, crypto = 0 },
     cashType = 'cash',
-    allowNegative = {},  -- no overdraft: bank purchases are refused when short
+    allowNegative = {}, -- no overdraft: bank purchases are refused when short
     minusLimit = -50000,
 
     tax = {
@@ -180,32 +180,34 @@ if Kora and Kora.config and Kora.config.adopt then
             { value = 'both', label = 'Client and server' },
         },
     })
-    Config.persistence.volatileMetadataKeys = Kora.config.map(Config.persistence.volatileMetadataKeys,
-        Kora.config.boolean(false), {
+    Config.persistence.volatileMetadataKeys =
+        Kora.config.map(Config.persistence.volatileMetadataKeys, Kora.config.boolean(false), {
             scope = 'server',
             label = 'Volatile metadata keys',
             description = 'Defines metadata keys that persistence routes to the separate volatile metadata column. Use the exact metadata key as each row key and true as its value; leave the map empty unless the database schema and migration policy explicitly use volatile metadata.',
         })
-    Config.compat.clientMetadataKeys = Kora.config.map(Config.compat.clientMetadataKeys,
-        Kora.config.boolean(false), {
-            scope = 'server',
-            label = 'Client-writable legacy metadata keys',
-            description = 'Allow-lists metadata keys accepted by the legacy QBCore:Server:SetMetaData compatibility event. Use the exact metadata key with true to permit it. The default enables only hunger, thirst and stress (numeric, clamped to 0-100 on the server) as stock qb-core does. Every enabled key lets a client request changes to that metadata field, so never enable money, jail, isdead, inlaststand, licences, criminalrecord or callsign.',
-        })
-    Config.dependencySupervisor.map = Kora.config.map(Config.dependencySupervisor.map,
-        Kora.config.list({}, Kora.config.string('', { minLength = 1 })), {
+    Config.compat.clientMetadataKeys = Kora.config.map(Config.compat.clientMetadataKeys, Kora.config.boolean(false), {
+        scope = 'server',
+        label = 'Client-writable legacy metadata keys',
+        description = 'Allow-lists metadata keys accepted by the legacy QBCore:Server:SetMetaData compatibility event. Use the exact metadata key with true to permit it. The default enables only hunger, thirst and stress (numeric, clamped to 0-100 on the server) as stock qb-core does. Every enabled key lets a client request changes to that metadata field, so never enable money, jail, isdead, inlaststand, licences, criminalrecord or callsign.',
+    })
+    Config.dependencySupervisor.map = Kora.config.map(
+        Config.dependencySupervisor.map,
+        Kora.config.list({}, Kora.config.string('', { minLength = 1 })),
+        {
             scope = 'server',
             label = 'Dependency restart map',
             description = 'Maps a provider resource name to the ordered list of dependent resources restarted after that provider starts. Empty lists are valid. This supervisor remains inactive unless Dependency supervisor enabled is also turned on; review restart ordering and player impact before enabling it.',
-        })
+        }
+    )
     Config.vehicleAirControl.disable = Kora.config.boolean(Config.vehicleAirControl.disable, {
         scope = 'client',
         live = true,
         label = 'Disable vehicle air control',
         description = 'When on, the driver of a non-exempt vehicle cannot steer, pitch or roll it while it is airborne, which stops perfect landings. It never blocks controls while the vehicle is on the ground, even upside down. Read each time the driver enters a vehicle, so a change applies from the next entry.',
     })
-    Config.vehicleAirControl.exemptClasses = Kora.config.list(Config.vehicleAirControl.exemptClasses,
-        Kora.config.integer(0, { min = 0, max = 22 }), {
+    Config.vehicleAirControl.exemptClasses =
+        Kora.config.list(Config.vehicleAirControl.exemptClasses, Kora.config.integer(0, { min = 0, max = 22 }), {
             scope = 'client',
             live = true,
             label = 'Air-control exempt vehicle classes',

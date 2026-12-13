@@ -3,26 +3,33 @@ local generation = 0
 local walkSpeed = tonumber(Config.development.walkSpeed)
 local lastPed = nil
 
-assert(walkSpeed and walkSpeed > 0,
-    'Config.development.walkSpeed must be a positive number.')
+assert(walkSpeed and walkSpeed > 0, 'Config.development.walkSpeed must be a positive number.')
 
 local function pedExists(ped)
     return ped and ped ~= 0 and DoesEntityExist(ped)
 end
 
 local function restorePed(ped)
-    if not pedExists(ped) then return end
+    if not pedExists(ped) then
+        return
+    end
     SetEntityInvincible(ped, false)
     SetPedMoveRateOverride(ped, 1.0)
 end
 
 function Core.development._tick()
-    if not active then return end
+    if not active then
+        return
+    end
 
     local ped = Kora.cache.ped()
-    if not pedExists(ped) then return end
+    if not pedExists(ped) then
+        return
+    end
 
-    if lastPed and lastPed ~= ped then restorePed(lastPed) end
+    if lastPed and lastPed ~= ped then
+        restorePed(lastPed)
+    end
     lastPed = ped
 
     SetEntityInvincible(ped, true)
@@ -35,13 +42,17 @@ local function restoreOwnedState()
     restorePed(lastPed)
 
     local currentPed = Kora.cache.ped()
-    if currentPed ~= lastPed then restorePed(currentPed) end
+    if currentPed ~= lastPed then
+        restorePed(currentPed)
+    end
     lastPed = nil
 end
 
 local function setLocalMode(enabled)
     enabled = enabled == true
-    if active == enabled then return end
+    if active == enabled then
+        return
+    end
 
     active = enabled
     generation = generation + 1
@@ -71,7 +82,9 @@ end
 RegisterNetEvent('kora_core:client:setDevMode', setLocalMode)
 
 AddEventHandler('onClientResourceStop', function(resourceName)
-    if resourceName ~= GetCurrentResourceName() or not active then return end
+    if resourceName ~= GetCurrentResourceName() or not active then
+        return
+    end
     active = false
     generation = generation + 1
     restoreOwnedState()
