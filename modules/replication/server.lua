@@ -10,15 +10,21 @@ local function opKey(path)
 end
 
 local function isParentPath(parent, path)
-    if #parent >= #path then return false end
+    if #parent >= #path then
+        return false
+    end
     for i = 1, #parent do
-        if parent[i] ~= path[i] then return false end
+        if parent[i] ~= path[i] then
+            return false
+        end
     end
     return true
 end
 
 local function scheduleFlush()
-    if flushScheduled then return end
+    if flushScheduled then
+        return
+    end
     flushScheduled = true
     SetTimeout(0, function()
         flushScheduled = false
@@ -28,9 +34,13 @@ local function scheduleFlush()
             local player = PI.byCitizenId[cid]
             if player then
                 local ops = {}
-                for _, op in pairs(player._pendingOps) do ops[#ops + 1] = op end
+                for _, op in pairs(player._pendingOps) do
+                    ops[#ops + 1] = op
+                end
                 player._pendingOps = {}
-                if PI.mirrorOps then PI.mirrorOps(player, ops) end
+                if PI.mirrorOps then
+                    PI.mirrorOps(player, ops)
+                end
                 if #ops > 0 then
                     player._seq = player._seq + 1
                     TriggerClientEvent('kora_core:rep:delta', player.source, player._seq, ops)
@@ -58,7 +68,9 @@ function Core.replication._queueOp(player, path, value)
     end
     local key = opKey(path)
     local pcopy = {}
-    for i = 1, #path do pcopy[i] = path[i] end
+    for i = 1, #path do
+        pcopy[i] = path[i]
+    end
     if value == nil then
         player._pendingOps[key] = { p = pcopy, d = true }
     else
@@ -92,10 +104,14 @@ end
 RegisterNetEvent('kora_core:rep:resync', function()
     local src = source
     local player = PI.bySource[src]
-    if not player then return end
+    if not player then
+        return
+    end
     local now = GetGameTimer()
     local last = lastResync[player.citizenid]
-    if last and (now - last) < Config.replication.resyncRateLimit then return end
+    if last and (now - last) < Config.replication.resyncRateLimit then
+        return
+    end
     lastResync[player.citizenid] = now
     Core.replication._sendSnapshot(player)
 end)

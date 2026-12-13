@@ -5,8 +5,12 @@ local digits = '0123456789'
 ---@param places integer|nil
 ---@return number
 function Core.util.round(value, places)
-    if type(value) ~= 'number' then return 0 end
-    if not places then return math.floor(value + 0.5) end
+    if type(value) ~= 'number' then
+        return 0
+    end
+    if not places then
+        return math.floor(value + 0.5)
+    end
     local mult = 10 ^ places
     return math.floor(value * mult + 0.5) / mult
 end
@@ -14,7 +18,9 @@ end
 ---@param value string
 ---@return string
 function Core.util.trim(value)
-    if type(value) ~= 'string' then return value end
+    if type(value) ~= 'string' then
+        return value
+    end
     return (value:gsub('^%s*(.-)%s*$', '%1'))
 end
 
@@ -74,7 +80,9 @@ end
 ---@param t T
 ---@return T
 function Core.util.deepClone(t)
-    if type(t) ~= 'table' then return t end
+    if type(t) ~= 'table' then
+        return t
+    end
     local out = {}
     for k, v in pairs(t) do
         out[k] = (type(v) == 'table') and Core.util.deepClone(v) or v
@@ -90,7 +98,9 @@ end
 function Core.util.pathGet(t, path)
     local node = t
     for i = 1, #path do
-        if type(node) ~= 'table' then return nil end
+        if type(node) ~= 'table' then
+            return nil
+        end
         node = node[path[i]]
     end
     return node
@@ -106,7 +116,9 @@ function Core.util.pathSet(t, path, value)
     local node = t
     for i = 1, #path - 1 do
         local key = path[i]
-        if type(node[key]) ~= 'table' then node[key] = {} end
+        if type(node[key]) ~= 'table' then
+            node[key] = {}
+        end
         node = node[key]
     end
     local last = path[#path]

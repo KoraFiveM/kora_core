@@ -16,7 +16,9 @@ end
 
 local function reseed(name, keyField, records, epoch)
     local m = ensure(name)
-    for i = #m.list, 1, -1 do m.list[i] = nil end
+    for i = #m.list, 1, -1 do
+        m.list[i] = nil
+    end
     m.index = {}
     m.keyField = keyField
     for i = 1, #records do
@@ -31,18 +33,25 @@ local function applyDelta(name, action, key, record, epoch)
     local m = ensure(name)
     if epoch and m.epoch ~= 0 and epoch ~= m.epoch and action ~= 'remove' then
         if IsDuplicityVersion and IsDuplicityVersion() then
-            local ok, all = pcall(function() return exports.kora_core:sharedSnapshotAll() end)
+            local ok, all = pcall(function()
+                return exports.kora_core:sharedSnapshotAll()
+            end)
             if ok and type(all) == 'table' then
-                for n, payload in pairs(all) do reseed(n, payload.keyField, payload.records, payload.epoch) end
+                for n, payload in pairs(all) do
+                    reseed(n, payload.keyField, payload.records, payload.epoch)
+                end
             end
         else
             TriggerServerEvent('kora_core:registry:requestSnapshot')
         end
         return
     end
-    local previous = key and (function()
-        local pos = m.index[key]; return pos and m.list[pos] or nil
-    end)() or nil
+    local previous = key
+            and (function()
+                local pos = m.index[key]
+                return pos and m.list[pos] or nil
+            end)()
+        or nil
 
     if action == 'remove' then
         local pos = m.index[key]
@@ -65,12 +74,18 @@ local function applyDelta(name, action, key, record, epoch)
             m.index[key] = #m.list
         end
     end
-    if epoch then m.epoch = epoch end
+    if epoch then
+        m.epoch = epoch
+    end
 
     for _, handler in pairs(subs[name] or {}) do
         local ok, err = pcall(handler, action, key, record, previous)
         if not ok then
-            Kora.logging.warn('shared.on_change_handler_errored', 'Shared registry onChange handler errored', { name = name, error = tostring(err) })
+            Kora.logging.warn(
+                'shared.on_change_handler_errored',
+                'Shared registry onChange handler errored',
+                { name = name, error = tostring(err) }
+            )
         end
     end
 end
@@ -81,7 +96,9 @@ end
 ---@return table|nil
 function Kora.shared.get(name, key)
     local m = mirror[name]
-    if not m then return nil end
+    if not m then
+        return nil
+    end
     local pos = m.index[key]
     return pos and m.list[pos] or nil
 end
@@ -135,7 +152,9 @@ end
 ---@param name string
 ---@param id integer
 function Kora.shared.offChange(name, id)
-    if subs[name] then subs[name][id] = nil end
+    if subs[name] then
+        subs[name][id] = nil
+    end
 end
 
 local isServerRealm = IsDuplicityVersion and IsDuplicityVersion()
@@ -159,7 +178,9 @@ end)
 CreateThread(function()
     if isServerRealm then
         for _ = 1, 200 do
-            local ok, all = pcall(function() return exports.kora_core:sharedSnapshotAll() end)
+            local ok, all = pcall(function()
+                return exports.kora_core:sharedSnapshotAll()
+            end)
             if ok and type(all) == 'table' and next(all) ~= nil then
                 for name, payload in pairs(all) do
                     reseed(name, payload.keyField, payload.records, payload.epoch)

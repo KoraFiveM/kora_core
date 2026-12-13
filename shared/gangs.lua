@@ -13,16 +13,19 @@ KoraCoreSeed = KoraCoreSeed or {}
 KoraCoreSeed.gangs = {
     { name = 'none', label = 'No Gang', grades = { { name = 'None' } } },
     {
-        name = 'ballas', label = 'Ballas',
+        name = 'ballas',
+        label = 'Ballas',
         grades = { { name = 'Associate' }, { name = 'Soldier' }, { name = 'Boss', isboss = true } },
     },
     {
-        name = 'vagos', label = 'Vagos',
+        name = 'vagos',
+        label = 'Vagos',
         grades = { { name = 'Associate' }, { name = 'Soldier' }, { name = 'Boss', isboss = true } },
     },
 
     {
-        name = 'cartel', label = 'Cartel',
+        name = 'cartel',
+        label = 'Cartel',
         grades = {
             ['0'] = { name = 'Recruit' },
             ['1'] = { name = 'Enforcer' },
@@ -31,7 +34,8 @@ KoraCoreSeed.gangs = {
         },
     },
     {
-        name = 'families', label = 'Families',
+        name = 'families',
+        label = 'Families',
         grades = {
             ['0'] = { name = 'Recruit' },
             ['1'] = { name = 'Enforcer' },
@@ -40,7 +44,8 @@ KoraCoreSeed.gangs = {
         },
     },
     {
-        name = 'lostmc', label = 'The Lost MC',
+        name = 'lostmc',
+        label = 'The Lost MC',
         grades = {
             ['0'] = { name = 'Recruit' },
             ['1'] = { name = 'Enforcer' },
@@ -49,7 +54,8 @@ KoraCoreSeed.gangs = {
         },
     },
     {
-        name = 'triads', label = 'Triads',
+        name = 'triads',
+        label = 'Triads',
         grades = {
             ['0'] = { name = 'Recruit' },
             ['1'] = { name = 'Enforcer' },

@@ -1,12 +1,16 @@
 Kora.callback.register('qb-multicharacter:server:GetUserCharacters', function(src)
     local license = Core.identity.primary(src)
-    if not license then return {} end
+    if not license then
+        return {}
+    end
     return Kora.sql.query('SELECT * FROM `players` WHERE `license` = ? AND `deleted_at` IS NULL', { license }) or {}
 end)
 
 Kora.callback.register('qb-multicharacter:server:GetNumberOfCharacters', function(src)
     local license = Core.identity.primary(src)
-    if not license then return Config.identity.maxCharacters, {} end
+    if not license then
+        return Config.identity.maxCharacters, {}
+    end
     return Core.users.getMaxCharacters(license), {}
 end)
 
@@ -24,7 +28,9 @@ end)
 
 RegisterNetEvent('qb-multicharacter:server:loadUserData', function(cData)
     local src = source
-    if type(cData) ~= 'table' or not cData.citizenid then return end
+    if type(cData) ~= 'table' or not cData.citizenid then
+        return
+    end
 
     local ok, err = Core.multichar.selectCharacter(src, cData.citizenid)
     if not ok then

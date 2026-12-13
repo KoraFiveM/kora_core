@@ -13,7 +13,9 @@ end
 
 ---Starts the hunger/thirst decay loop. Calling it while already running is a no-op.
 function Core.needs.startNeedsDecay()
-    if running then return end
+    if running then
+        return
+    end
     running = true
     threadGeneration = threadGeneration + 1
     local myGeneration = threadGeneration
@@ -37,7 +39,9 @@ function Core.needs.stopNeedsDecay()
 end
 
 AddEventHandler('onResourceStart', function(resourceName)
-    if resourceName == GetCurrentResourceName() then Core.needs.startNeedsDecay() end
+    if resourceName == GetCurrentResourceName() then
+        Core.needs.startNeedsDecay()
+    end
 end)
 
 ---Resets hunger/thirst to full and stress to zero for one player -- mirrors

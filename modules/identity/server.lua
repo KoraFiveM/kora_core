@@ -58,6 +58,8 @@ function Core.identity.findByIdentifier(kind, value)
         { kind, value }
     ) or {}
     local out = {}
-    for i = 1, #rows do out[i] = rows[i].citizenid end
+    for i = 1, #rows do
+        out[i] = rows[i].citizenid
+    end
     return out
 end

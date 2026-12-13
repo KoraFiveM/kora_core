@@ -8,7 +8,9 @@ local generation = 0
 
 local function isExempt(settings, class)
     for _, exempt in ipairs(settings.exemptClasses or {}) do
-        if exempt == class then return true end
+        if exempt == class then
+            return true
+        end
     end
     return false
 end
@@ -21,7 +23,9 @@ local function startWorker(veh, token)
     CreateThread(function()
         while token == generation and DoesEntityExist(veh) do
             local settings = Config.vehicleAirControl
-            if not settings or not settings.disable then return end
+            if not settings or not settings.disable then
+                return
+            end
 
             if airborne(veh) then
                 while token == generation and DoesEntityExist(veh) and airborne(veh) do
@@ -39,11 +43,17 @@ end
 
 local function refresh()
     generation = generation + 1
-    if not vehicle or seat ~= DRIVER_SEAT then return end
+    if not vehicle or seat ~= DRIVER_SEAT then
+        return
+    end
 
     local settings = Config.vehicleAirControl
-    if not settings or not settings.disable then return end
-    if isExempt(settings, GetVehicleClass(vehicle)) then return end
+    if not settings or not settings.disable then
+        return
+    end
+    if isExempt(settings, GetVehicleClass(vehicle)) then
+        return
+    end
 
     startWorker(vehicle, generation)
 end
@@ -51,7 +61,9 @@ end
 -- kora_lib's start event also arrives during the initial join; only re-register after kora_lib really stopped.
 local cacheWatched = false
 local function watchCache()
-    if cacheWatched then return end
+    if cacheWatched then
+        return
+    end
     cacheWatched = true
     Kora.cache.onChange('seat', function(value)
         seat = value
@@ -68,12 +80,16 @@ watchCache()
 refresh()
 
 AddEventHandler('onClientResourceStart', function(resource)
-    if resource ~= 'kora_lib' then return end
+    if resource ~= 'kora_lib' then
+        return
+    end
     vehicle, seat = Kora.cache.vehicle(), Kora.cache.seat()
     watchCache()
     refresh()
 end)
 
 AddEventHandler('onClientResourceStop', function(resource)
-    if resource == 'kora_lib' then cacheWatched = false end
+    if resource == 'kora_lib' then
+        cacheWatched = false
+    end
 end)
