@@ -1,9 +1,26 @@
 local LANGUAGE_NAMES = {
-    ar = 'العربية', da = 'Dansk', de = 'Deutsch', en = 'English', es = 'Español',
-    et = 'Eesti', fi = 'Suomi', fr = 'Français', is = 'Íslenska', it = 'Italiano',
-    ja = '日本語', lt = 'Lietuvių', nl = 'Nederlands', pt = 'Português',
-    ['pt-br'] = 'Português (Brasil)', ro = 'Română', ru = 'Русский', sk = 'Slovenčina', th = 'ไทย',
-    tr = 'Türkçe', ua = 'Українська', vn = 'Tiếng Việt',
+    ar = 'العربية',
+    da = 'Dansk',
+    de = 'Deutsch',
+    en = 'English',
+    es = 'Español',
+    et = 'Eesti',
+    fi = 'Suomi',
+    fr = 'Français',
+    is = 'Íslenska',
+    it = 'Italiano',
+    ja = '日本語',
+    lt = 'Lietuvių',
+    nl = 'Nederlands',
+    pt = 'Português',
+    ['pt-br'] = 'Português (Brasil)',
+    ro = 'Română',
+    ru = 'Русский',
+    sk = 'Slovenčina',
+    th = 'ไทย',
+    tr = 'Türkçe',
+    ua = 'Українська',
+    vn = 'Tiếng Việt',
 }
 
 local function languageName(code)
@@ -15,7 +32,9 @@ end
 local selectorOpen = false
 
 function Core.locales.openSelector()
-    if selectorOpen then return end
+    if selectorOpen then
+        return
+    end
     selectorOpen = true
     local current = Kora.locale.getLanguage()
     local items = {}
@@ -30,8 +49,12 @@ function Core.locales.openSelector()
 
     local ok, result = pcall(Kora.nui.openMenu, items, Kora.lang('Language.title'))
     selectorOpen = false
-    if not ok then return end
-    if not result or result.cancelled or not result.selectedId then return end
+    if not ok then
+        return
+    end
+    if not result or result.cancelled or not result.selectedId then
+        return
+    end
 
     local set, err = Kora.locale.setLanguage(result.selectedId)
     if set then
@@ -54,4 +77,9 @@ RegisterCommand('+language', function()
 end, false)
 RegisterCommand('-language', function() end, false)
 
-RegisterKeyMapping('+language', Kora.lang('Language.open_selector'), 'keyboard', (Config.locales and Config.locales.defaultKey) or '')
+RegisterKeyMapping(
+    '+language',
+    Kora.lang('Language.open_selector'),
+    'keyboard',
+    (Config.locales and Config.locales.defaultKey) or ''
+)

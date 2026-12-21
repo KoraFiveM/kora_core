@@ -18,7 +18,9 @@ end
 ---@param item table|nil
 ---@return table
 local function rawInfo(item)
-    if type(item) ~= 'table' then return {} end
+    if type(item) ~= 'table' then
+        return {}
+    end
     local info = item.info or item.metadata
     return type(info) == 'table' and info or {}
 end
@@ -35,15 +37,29 @@ local function cardInfo(src, item)
     end
 
     local player = CoreInternal.player.handle(src)
-    if not player then return info end
+    if not player then
+        return info
+    end
 
     local charinfo = player.PlayerData.charinfo or {}
-    if info.citizenid == nil then info.citizenid = player.PlayerData.citizenid end
-    if info.firstname == nil then info.firstname = charinfo.firstname end
-    if info.lastname == nil then info.lastname = charinfo.lastname end
-    if info.birthdate == nil then info.birthdate = charinfo.birthdate end
-    if info.gender == nil then info.gender = charinfo.gender end
-    if info.nationality == nil then info.nationality = charinfo.nationality end
+    if info.citizenid == nil then
+        info.citizenid = player.PlayerData.citizenid
+    end
+    if info.firstname == nil then
+        info.firstname = charinfo.firstname
+    end
+    if info.lastname == nil then
+        info.lastname = charinfo.lastname
+    end
+    if info.birthdate == nil then
+        info.birthdate = charinfo.birthdate
+    end
+    if info.gender == nil then
+        info.gender = charinfo.gender
+    end
+    if info.nationality == nil then
+        info.nationality = charinfo.nationality
+    end
     return info
 end
 
@@ -138,10 +154,14 @@ local function register()
         end)
     end
     if not ok then
-        Kora.logging.warn('inventory.identity_cards_register_failed', 'Stock identity card useables failed to register', {
-            provider = provider,
-            error = tostring(err),
-        })
+        Kora.logging.warn(
+            'inventory.identity_cards_register_failed',
+            'Stock identity card useables failed to register',
+            {
+                provider = provider,
+                error = tostring(err),
+            }
+        )
         return false
     end
     return true
@@ -150,7 +170,9 @@ end
 register()
 
 AddEventHandler('onResourceStart', function(resourceName)
-    if resourceName ~= providerName() then return end
+    if resourceName ~= providerName() then
+        return
+    end
     -- Defer one tick so the provider's export table is fully published.
     SetTimeout(0, function()
         register()
@@ -164,7 +186,9 @@ do
     local attempts = 0
     local function retry()
         attempts = attempts + 1
-        if register() or attempts >= 50 then return end
+        if register() or attempts >= 50 then
+            return
+        end
         SetTimeout(100, retry)
     end
     SetTimeout(0, retry)

@@ -6,17 +6,24 @@ RI.registries = RI.registries or {}
 local registries = RI.registries
 
 function RI.create(name, keyField)
-    if registries[name] then return end
+    if registries[name] then
+        return
+    end
     registries[name] = {
         keyField = keyField,
-        list = {}, index = {},
-        epoch = 0, subscribers = {}, nextSubId = 1,
+        list = {},
+        index = {},
+        epoch = 0,
+        subscribers = {},
+        nextSubId = 1,
     }
 end
 
 function RI.reg(name)
     local r = registries[name]
-    if not r then error(("kora_core: no registry named '%s'"):format(tostring(name)), 3) end
+    if not r then
+        error(("kora_core: no registry named '%s'"):format(tostring(name)), 3)
+    end
     return r
 end
 
@@ -35,7 +42,9 @@ end
 function RI.remove(name, key)
     local r = registries[name]
     local pos = r.index[key]
-    if not pos then return nil end
+    if not pos then
+        return nil
+    end
     local removed = r.list[pos]
     local lastPos = #r.list
     if pos ~= lastPos then
@@ -50,7 +59,9 @@ end
 
 function RI.reseed(name, records, epoch)
     local r = registries[name]
-    for i = #r.list, 1, -1 do r.list[i] = nil end
+    for i = #r.list, 1, -1 do
+        r.list[i] = nil
+    end
     r.index = {}
     for i = 1, #records do
         local rec = records[i]
@@ -65,14 +76,20 @@ function RI.dispatch(name, action, key, record, previous)
     for _, sub in pairs(r.subscribers) do
         local ok, err = pcall(sub.handler, action, key, record, previous)
         if not ok then
-            Kora.logging.warn('registry.subscriber_errored', 'Registry subscriber errored', { name = name, error = tostring(err) })
+            Kora.logging.warn(
+                'registry.subscriber_errored',
+                'Registry subscriber errored',
+                { name = name, error = tostring(err) }
+            )
         end
     end
 end
 
 function RI.snapshot(name)
     local out, list = {}, registries[name].list
-    for i = 1, #list do out[i] = list[i] end
+    for i = 1, #list do
+        out[i] = list[i]
+    end
     return out
 end
 
@@ -85,7 +102,9 @@ function RI.snapshotAll()
 end
 
 function RI.isCallable(x)
-    if type(x) == 'function' then return true end
+    if type(x) == 'function' then
+        return true
+    end
     local mt = getmetatable(x)
     return mt ~= nil and type(mt.__call) == 'function'
 end
@@ -95,7 +114,9 @@ end
 ---@return table|nil
 function Core.registry.getShared(name, key)
     local r = registries[name]
-    if not r then return nil end
+    if not r then
+        return nil
+    end
     local pos = r.index[key]
     return pos and r.list[pos] or nil
 end

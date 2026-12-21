@@ -9,13 +9,21 @@ local CLIENT_METADATA_RULES = {
 RegisterNetEvent('QBCore:Server:SetMetaData', function(key, value)
     local src = source
     if type(key) ~= 'string' or key == 'starterItems' or Config.compat.clientMetadataKeys[key] ~= true then
-        Kora.logging.warn('compat.metadata_write_rejected', 'Rejected client metadata write', { source = src, key = tostring(key) })
+        Kora.logging.warn(
+            'compat.metadata_write_rejected',
+            'Rejected client metadata write',
+            { source = src, key = tostring(key) }
+        )
         return
     end
     local rule = CLIENT_METADATA_RULES[key]
     if rule then
         if type(value) ~= 'number' or value ~= value or value == math.huge or value == -math.huge then
-            Kora.logging.warn('compat.metadata_write_not_finite', 'Rejected client metadata write: not a finite number', { source = src, key = tostring(key) })
+            Kora.logging.warn(
+                'compat.metadata_write_not_finite',
+                'Rejected client metadata write: not a finite number',
+                { source = src, key = tostring(key) }
+            )
             return
         end
         value = math.min(rule.max, math.max(rule.min, value))
@@ -27,13 +35,19 @@ local TOGGLE_DUTY_COOLDOWN_MS = 2000
 local dutyCooldowns = {}
 RegisterNetEvent('QBCore:ToggleDuty', function()
     local src = source
-    if Config.compat.toggleDutyEvent ~= true then return end
+    if Config.compat.toggleDutyEvent ~= true then
+        return
+    end
     local now = GetGameTimer()
-    if dutyCooldowns[src] and (now - dutyCooldowns[src]) < TOGGLE_DUTY_COOLDOWN_MS then return end
+    if dutyCooldowns[src] and (now - dutyCooldowns[src]) < TOGGLE_DUTY_COOLDOWN_MS then
+        return
+    end
     dutyCooldowns[src] = now
 
     local handle = PI.handle(src)
-    if not handle then return end
+    if not handle then
+        return
+    end
     local job = handle.PlayerData.job
     if type(job) ~= 'table' or type(job.name) ~= 'string' or job.name == Config.jobs.defaultJob then
         Kora.logging.warn('compat.toggle_duty_rejected', 'Rejected QBCore:ToggleDuty: no job', { source = src })
@@ -41,7 +55,11 @@ RegisterNetEvent('QBCore:ToggleDuty', function()
     end
     local nextDuty = not job.onduty
     if Core.jobs.setJobDuty(src, nextDuty) then
-        TriggerClientEvent('QBCore:Notify', src, nextDuty and Kora.lang('Notify.duty_on') or Kora.lang('Notify.duty_off'))
+        TriggerClientEvent(
+            'QBCore:Notify',
+            src,
+            nextDuty and Kora.lang('Notify.duty_on') or Kora.lang('Notify.duty_off')
+        )
     end
 end)
 
@@ -57,25 +75,32 @@ end)
 
 RegisterNetEvent('QBCore:Server:OnPlayerLoaded', function()
     local src = source
-    if Config.compat.deferClientPlayerLoaded ~= true then return end
+    if Config.compat.deferClientPlayerLoaded ~= true then
+        return
+    end
     local handle = PI.handle(src)
-    if not handle or handle._clientLoadedSent then return end
+    if not handle or handle._clientLoadedSent then
+        return
+    end
     handle._clientLoadedSent = true
     TriggerClientEvent('QBCore:Client:OnPlayerLoaded', src)
 end)
 
-RegisterNetEvent('QBCore:Server:UpdateObject', function()
-end)
+RegisterNetEvent('QBCore:Server:UpdateObject', function() end)
 
 local updateCooldowns = {}
 RegisterNetEvent('QBCore:UpdatePlayer', function()
     local src = source
     local now = GetGameTimer()
-    if updateCooldowns[src] and (now - updateCooldowns[src]) < 10000 then return end
+    if updateCooldowns[src] and (now - updateCooldowns[src]) < 10000 then
+        return
+    end
     updateCooldowns[src] = now
 
     local handle = PI.handle(src)
-    if not handle then return end
+    if not handle then
+        return
+    end
     local md = handle.PlayerData.metadata or {}
     TriggerClientEvent('hud:client:UpdateNeeds', src, md.hunger or 100, md.thirst or 100)
     Core.persistence.saveNow(handle)
@@ -85,7 +110,9 @@ local debugCooldowns = {}
 RegisterNetEvent('QBCore:DebugSomething', function(...)
     local src = source
     local now = GetGameTimer()
-    if debugCooldowns[src] and (now - debugCooldowns[src]) < 1000 then return end
+    if debugCooldowns[src] and (now - debugCooldowns[src]) < 1000 then
+        return
+    end
     debugCooldowns[src] = now
 
     QBCore.Debug(...)
@@ -124,7 +151,9 @@ if Config.compat.adminNetEvents then
 end
 
 AddEventHandler('QBCore:Server:OnPlayerUpdated', function(src, key)
-    if key ~= nil and key ~= 'all' then return end
+    if key ~= nil and key ~= 'all' then
+        return
+    end
 
     local job = Core.jobs.getJob(src)
     if job then
@@ -146,22 +175,30 @@ if Config.compat.adminNetEvents then
 end
 RegisterNetEvent('QBCore:CallCommand', function(name, args)
     local src = source
-    if type(name) ~= 'string' or name == '' then return end
+    if type(name) ~= 'string' or name == '' then
+        return
+    end
 
     local cmd = QBCore.Commands.List[name]
-    if not cmd then return end
+    if not cmd then
+        return
+    end
 
     if not IsPlayerAceAllowed(src, 'command.' .. name) then
         TriggerClientEvent('QBCore:Notify', src, Kora.lang('Notify.command_denied'), 'error')
         return
     end
 
-    if type(args) ~= 'table' or #args > 16 then args = {} end
+    if type(args) ~= 'table' or #args > 16 then
+        args = {}
+    end
     -- Handlers receive plain, bounded strings: chat arguments are never tables or oversized values.
     local clean = {}
     for index = 1, #args do
         local value = args[index]
-        if type(value) ~= 'string' and type(value) ~= 'number' then return end
+        if type(value) ~= 'string' and type(value) ~= 'number' then
+            return
+        end
         clean[index] = tostring(value):sub(1, 256)
     end
     args = clean
@@ -186,20 +223,36 @@ local stressLast = {}
 
 local function stressDelta(src, amount, sign)
     local cfg = Config.compat.stress
-    if cfg.disabled then return end
-    if GetResourceState('qb-hud') == 'started' then return end
-    if type(amount) ~= 'number' or amount ~= amount or amount == math.huge or amount == -math.huge then return end
+    if cfg.disabled then
+        return
+    end
+    if GetResourceState('qb-hud') == 'started' then
+        return
+    end
+    if type(amount) ~= 'number' or amount ~= amount or amount == math.huge or amount == -math.huge then
+        return
+    end
     amount = math.floor(amount)
-    if amount < 1 or amount > 100 then return end
+    if amount < 1 or amount > 100 then
+        return
+    end
     local handle = PI.handle(src)
-    if not handle then return end
+    if not handle then
+        return
+    end
     local job = handle.PlayerData.job
-    if job and (cfg.whitelistedJobs[job.name] or cfg.whitelistedJobs[job.type]) then return end
+    if job and (cfg.whitelistedJobs[job.name] or cfg.whitelistedJobs[job.type]) then
+        return
+    end
     local now = GetGameTimer()
-    if stressLast[src] and (now - stressLast[src]) < cfg.cooldownMs then return end
+    if stressLast[src] and (now - stressLast[src]) < cfg.cooldownMs then
+        return
+    end
     stressLast[src] = now
     local value = Core.metadata.incrementMetaData(src, 'stress', sign * amount, 0, 100)
-    if value == nil then return end
+    if value == nil then
+        return
+    end
     TriggerClientEvent('hud:client:UpdateStress', src, value)
     return value
 end
@@ -223,9 +276,13 @@ AddEventHandler('kora_core:server:playerDropped', function(src)
 end)
 
 AddEventHandler('qb-log:server:CreateLog', function(name, title, color, message, tagEveryone, imageUrl)
-    if type(name) ~= 'string' or name == '' then return end
+    if type(name) ~= 'string' or name == '' then
+        return
+    end
     local function text(value, max)
-        if value == nil then return nil end
+        if value == nil then
+            return nil
+        end
         return tostring(value):sub(1, max)
     end
     pcall(Core.logging.logEvent, text(name, 64), 0, {

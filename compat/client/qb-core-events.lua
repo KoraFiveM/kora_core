@@ -74,7 +74,9 @@ RegisterNetEvent('QBCore:Command:GoToMarker', function()
     end
 
     DoScreenFadeIn(650)
-    if DoesEntityExist(markerFrozen) then FreezeEntityPosition(markerFrozen, false) end
+    if DoesEntityExist(markerFrozen) then
+        FreezeEntityPosition(markerFrozen, false)
+    end
     markerFrozen = nil
 
     if not found then
@@ -88,8 +90,12 @@ RegisterNetEvent('QBCore:Command:GoToMarker', function()
 end)
 
 AddEventHandler('onResourceStop', function(resource)
-    if resource ~= GetCurrentResourceName() or not markerFrozen then return end
-    if DoesEntityExist(markerFrozen) then FreezeEntityPosition(markerFrozen, false) end
+    if resource ~= GetCurrentResourceName() or not markerFrozen then
+        return
+    end
+    if DoesEntityExist(markerFrozen) then
+        FreezeEntityPosition(markerFrozen, false)
+    end
     markerFrozen = nil
     DoScreenFadeIn(0)
 end)
@@ -101,10 +107,14 @@ end)
 
 RegisterNetEvent('QBCore:Command:SpawnVehicle', function(vehName)
     local ped = PlayerPedId()
-    if type(vehName) ~= 'string' then return end
+    if type(vehName) ~= 'string' then
+        return
+    end
     local hash = joaat(vehName)
     local veh = GetVehiclePedIsUsing(ped)
-    if not IsModelInCdimage(hash) then return end
+    if not IsModelInCdimage(hash) then
+        return
+    end
 
     if IsPedInAnyVehicle(ped) then
         SetEntityAsMissionEntity(veh, true, true)
@@ -112,8 +122,13 @@ RegisterNetEvent('QBCore:Command:SpawnVehicle', function(vehName)
     end
 
     local origin = GetEntityCoords(ped)
-    local vehicle = QBCore.Functions.SpawnVehicle(hash, nil,
-        { x = origin.x, y = origin.y, z = origin.z, w = GetEntityHeading(ped) }, true, true)
+    local vehicle = QBCore.Functions.SpawnVehicle(
+        hash,
+        nil,
+        { x = origin.x, y = origin.y, z = origin.z, w = GetEntityHeading(ped) },
+        true,
+        true
+    )
     if not vehicle then
         return QBCore.Functions.Notify(Kora.lang('Notify.vehicle_spawn_failed'), 'error', 5000)
     end
@@ -154,7 +169,7 @@ RegisterNetEvent('QBCore:Client:VehicleInfo', function(info)
         plate = plate,
         driver = GetPedInVehicleSeat(info.vehicle, -1),
         inseat = GetPedInVehicleSeat(info.vehicle, info.seat),
-        haskeys = hasKeys
+        haskeys = hasKeys,
     }
 
     TriggerEvent('QBCore:Client:' .. info.event .. 'Vehicle', data)
@@ -177,10 +192,14 @@ end
 -- kora_lib's start event also arrives during the initial join; registering twice doubled every VehicleInfo.
 local vehicleCacheWatched = false
 local function watchVehicleCache()
-    if vehicleCacheWatched then return end
+    if vehicleCacheWatched then
+        return
+    end
     vehicleCacheWatched = true
     Kora.cache.onChange('seat', function(seat)
-        if seat ~= false then lastVehicleSeat = seat end
+        if seat ~= false then
+            lastVehicleSeat = seat
+        end
     end)
 
     Kora.cache.onChange('enteringVehicle', function(vehicle, previousVehicle)
@@ -210,34 +229,49 @@ end
 
 watchVehicleCache()
 AddEventHandler('onClientResourceStart', function(resource)
-    if resource ~= 'kora_lib' then return end
+    if resource ~= 'kora_lib' then
+        return
+    end
     local seat = Kora.cache.seat()
-    if seat then lastVehicleSeat = seat end
+    if seat then
+        lastVehicleSeat = seat
+    end
     watchVehicleCache()
 end)
 AddEventHandler('onClientResourceStop', function(resource)
-    if resource == 'kora_lib' then vehicleCacheWatched = false end
+    if resource == 'kora_lib' then
+        vehicleCacheWatched = false
+    end
 end)
 
 RegisterNetEvent('QBCore:Client:OnPlayerLoaded', function()
-    if Core.replication.getData() == nil then Core.replication.requestResync() end
+    if Core.replication.getData() == nil then
+        Core.replication.requestResync()
+    end
 end)
 
 RegisterNetEvent('QBCore:Client:OnPlayerUnload', function() end)
 
 RegisterNetEvent('QBCore:Client:OnPlayerUpdated', function(key, _, token)
     local data = Core.replication.getData()
-    if not data then return end
+    if not data then
+        return
+    end
 
     if key == nil or key == 'all' then
         Core.replication.reannounceFull()
     elseif key == 'job' then
-        if token == 'kora_core:rep:refire' then return end
+        if token == 'kora_core:rep:refire' then
+            return
+        end
         local legacyJob = Core.compat.toLegacyJobOrGang and Core.compat.toLegacyJobOrGang(data.job, 'jobs') or data.job
         TriggerEvent('QBCore:Client:OnJobUpdate', legacyJob)
     elseif key == 'gang' then
-        if token == 'kora_core:rep:refire' then return end
-        local legacyGang = Core.compat.toLegacyJobOrGang and Core.compat.toLegacyJobOrGang(data.gang, 'gangs') or data.gang
+        if token == 'kora_core:rep:refire' then
+            return
+        end
+        local legacyGang = Core.compat.toLegacyJobOrGang and Core.compat.toLegacyJobOrGang(data.gang, 'gangs')
+            or data.gang
         TriggerEvent('QBCore:Client:OnGangUpdate', legacyGang)
     end
 end)
@@ -308,5 +342,4 @@ RegisterNetEvent('QBCore:Client:OnSharedUpdateMultiple', function(tableName, val
     TriggerEvent('QBCore:Client:UpdateObject')
 end)
 
-RegisterNetEvent('QBCore:Client:SharedUpdate', function(_sharedTable)
-end)
+RegisterNetEvent('QBCore:Client:SharedUpdate', function(_sharedTable) end)

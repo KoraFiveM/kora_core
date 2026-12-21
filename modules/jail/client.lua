@@ -18,7 +18,9 @@ RegisterNetEvent('kora_core:client:jailTeleport', function(coords, remainingSeco
         coords = coords,
         radius = CONTAINMENT_RADIUS,
         onExit = function()
-            if not containmentZone then return end
+            if not containmentZone then
+                return
+            end
             SetEntityCoords(PlayerPedId(), coords.x, coords.y, coords.z, false, false, false, false)
         end,
     })

@@ -15,7 +15,9 @@ function Core.paycheck._tick()
         local record = Core.registry.getShared('jobs', jobName)
         if record then
             local onDuty = {}
-            for _, src in ipairs(Core.jobs.getPlayersByJob(jobName, true)) do onDuty[src] = true end
+            for _, src in ipairs(Core.jobs.getPlayersByJob(jobName, true)) do
+                onDuty[src] = true
+            end
 
             for _, src in ipairs(playersByJob[jobName]) do
                 local job = Core.jobs.getJob(src)
@@ -35,7 +37,9 @@ end
 
 ---Starts the paycheck loop. Calling it while already running is a no-op.
 function Core.paycheck.startPaycheck()
-    if running then return end
+    if running then
+        return
+    end
     running = true
     threadGeneration = threadGeneration + 1
     local myGeneration = threadGeneration
@@ -66,5 +70,7 @@ function Core.paycheck.isPaycheckRunning()
 end
 
 AddEventHandler('onResourceStart', function(resourceName)
-    if resourceName == GetCurrentResourceName() then Core.paycheck.startPaycheck() end
+    if resourceName == GetCurrentResourceName() then
+        Core.paycheck.startPaycheck()
+    end
 end)
