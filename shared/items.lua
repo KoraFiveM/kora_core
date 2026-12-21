@@ -78,7 +78,7 @@ KoraCoreSeed.items = {
         0,
         'id_card.webp',
         true,
-        true,
+        false,
         false,
         'Identification.',
         { dropProp = 'p_ld_id_card_01' }
@@ -978,7 +978,7 @@ KoraCoreSeed.items = {
         0,
         'drivers_license.webp',
         true,
-        true,
+        false,
         false,
         'Permit to show you can drive a vehicle'
     ),
